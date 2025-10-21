@@ -131,17 +131,18 @@ def convert_encoder_settings_to_txxx(flac_encoder_settings):
 
 def convert_disc_number_to_tpos(flac_discnumber, flac_totaldiscs=None):
     """Converts a FLAC disc number and optionally total discs into a TPOS tag."""
-    # unwrap
-    flac_discnumber = flac_discnumber if not isinstance(flac_discnumber, list) else flac_discnumber[0]
+    if isinstance(flac_discnumber, list):
+        # unpack
+        flac_discnumber = flac_discnumber[0]
 
-    value = "{:01}".format(int(flac_discnumber))
+    value = "{:02}".format(int(flac_discnumber))
 
     if flac_totaldiscs and len(flac_totaldiscs) > 0:
         if isinstance(flac_totaldiscs, list):
             # unpack
             flac_totaldiscs = flac_totaldiscs[0]
 
-        value = "{}/{:01}".format(value, int(flac_totaldiscs))
+        value = "{}/{:02}".format(value, int(flac_totaldiscs))
 
     return TPOS(encoding=Encoding.UTF8, text=value)
 
