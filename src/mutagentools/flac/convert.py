@@ -179,9 +179,10 @@ def convert_genre_to_tcon(flac_genre, flac_style=None):
 
 def convert_length_to_tlen(flac_length):
     """Converts a FLAC length in milliseconds into a TLEN tag."""
-    if isinstance(flac_length, (set, list)):
+    if isinstance(flac_length, list):
+        # unpack if it's a list
         flac_length = flac_length[0]
-
+    
     return TLEN(encoding=Encoding.UTF8, text=str(flac_length))
 
 
