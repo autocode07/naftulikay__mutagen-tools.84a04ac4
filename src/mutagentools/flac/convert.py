@@ -197,7 +197,9 @@ def convert_mbid_to_ufid(flac_mbid):
 
 def convert_album_to_talb(flac_album):
     """Converts a FLAC album to a TALB tag."""
-    return TALB(encoding=Encoding.UTF8, text=flac_album)
+    if flac_album is None:
+        return ""
+    return str(flac_album)
 
 
 def convert_organization_to_tpub(flac_organization):
